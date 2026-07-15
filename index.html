@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Dispatch Dashboard</title>
+    
+    <!-- Leaflet CSS (Required for the map) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet Routing Machine CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+    <!-- Your Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+        
+        <!-- LEFT SIDEBAR: Controls -->
+        <aside class="sidebar">
+            <h2>Dispatch Control</h2>
+            
+            <div class="form-group">
+                <label for="driver-select">Active Driver</label>
+                <select id="driver-select">
+                    <option value="">-- Loading Roster --</option>
+                    <!-- Firebase will inject driver names here later -->
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="start-location">Origin</label>
+                <select id="start-location">
+                    <option value="warehouse_a">Warehouse A (Main Hub)</option>
+                    <option value="port_terminal">Port Terminal (East End)</option>
+                    <option value="downtown_hub">Downtown Hub</option>
+                    <option value="suburb_depot">Suburb Depot (South-West)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="start-location">Destination</label>
+                <select id="end-location">
+                    <option value="downtown_hub">Downtown Hub</option>
+                    <option value="warehouse_a">Warehouse A (Main Hub)</option>
+                    <option value="port_terminal">Port Terminal (East End)</option>
+                    <option value="suburb_depot">Suburb Depot (South-West)</option>
+                </select>
+            </div>
+
+            <button id="dispatch-btn" class="primary-btn">Initialize Route</button>
+        </aside>
+
+        <!-- RIGHT SECTION: Map & History -->
+        <main class="main-content">
+            
+            <!-- Map Container (Leaflet injects the map here) -->
+            <div id="map"></div>
+
+            <!-- Bottom Panel: Delivery Logs -->
+            <footer class="history-panel">
+                <h3>Recent Deliveries</h3>
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>Driver</th>
+                            <th>Route</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <!-- Firebase will inject logs here later -->
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: #888;">Waiting for dispatch data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </footer>
+            
+        </main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Leaflet Routing Machine JS -->
+<script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+    <!-- Your Custom Logic (You will create this next) -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
